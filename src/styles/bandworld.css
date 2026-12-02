@@ -1,0 +1,126 @@
+/* ===== "From Dubai. To the world." : light background, suppliers blue / buyers green ===== */
+.band-world {
+  background: #f5f7fa;
+  color: #17233e;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 0.55fr 1.45fr;   /* text left, BIG map right */
+  align-items: center;
+  gap: 3%;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.band-world h2 { margin: 0 0 20px; color: #17233e; }
+.band-world h2 span { color: #162ea6; }
+
+.band-world .eyebrow {
+  color: #162ea6;
+  white-space: nowrap;
+  font-size: 13px !important;
+  letter-spacing: 2px;
+  margin-bottom: 26px;
+}
+.band-world .eyebrow span { background: #00b050; }
+
+.band-world .bw-text { position: relative; z-index: 2; }
+.band-world .bw-text > p {
+  max-width: 340px;
+  margin: 0;
+  color: #55607f;
+  font-size: 15px;
+}
+
+/* legend */
+.bw-legend { margin-top: 30px; display: grid; gap: 18px; max-width: 360px; }
+.bw-leg { display: flex; gap: 14px; align-items: flex-start; }
+.bw-leg b { display: block; font-size: 14px; color: #17233e; margin-bottom: 3px; }
+.bw-leg small { display: block; font-size: 12.5px; line-height: 1.6; color: #55607f; }
+
+/* little dotted sample line */
+.bw-key {
+  flex: none;
+  width: 38px;
+  height: 0;
+  margin-top: 8px;
+  border-top: 3px dotted;
+}
+.bw-key-sup { border-color: #162ea6; }
+.bw-key-buy { border-color: #00b050; }
+
+/* map */
+.bw-map {
+  display: block;
+  width: 115%;
+  max-width: none;
+  height: auto;
+  margin-left: -8%;
+}
+
+/* land = grey dots */
+.bw-land {
+  fill: none;
+  stroke: #c6cedb;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+/* dotted routes */
+.bw-route {
+  fill: none;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 2.1;     /* tiny dash + round caps = round dots */
+}
+.bw-route.supplier { stroke: #162ea6; }
+.bw-route.buyer    { stroke: #00b050; }
+
+.bw-pin { stroke: #fff; stroke-width: .5; }
+.bw-pin.supplier { fill: #162ea6; }
+.bw-pin.buyer    { fill: #00b050; }
+
+.bw-moving.supplier { fill: #162ea6; }
+.bw-moving.buyer    { fill: #00b050; }
+
+/* Dubai hub */
+.bw-hub { fill: #17233e; stroke: #00b050; stroke-width: .8; }
+.bw-ring {
+  fill: none;
+  stroke: #00b050;
+  stroke-width: .5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bw-pulse 2.4s ease-out infinite;
+}
+@keyframes bw-pulse {
+  from { transform: scale(1); opacity: .9; }
+  to   { transform: scale(3.2); opacity: 0; }
+}
+
+/* labels */
+.bw-label {
+  font-size: 4px;
+  font-weight: 700;
+  fill: #17233e;
+  paint-order: stroke;
+  stroke: #f5f7fa;
+  stroke-width: 1.1px;
+  stroke-linejoin: round;
+}
+.bw-hub-label { font-size: 4.6px; }
+
+/* tablet / phone: stack, map full width under the text */
+@media (max-width: 900px) {
+  .band-world { grid-template-columns: 1fr; gap: 30px; }
+  .bw-map { width: 100%; margin-left: 0; }
+  .bw-label { font-size: 5.4px; }
+  .bw-hub-label { font-size: 6px; }
+}
+@media (max-width: 560px) {
+  .band-world .eyebrow { white-space: normal; font-size: 12px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bw-moving { display: none; }
+  .bw-ring { animation: none; }
+}

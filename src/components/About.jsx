@@ -16,7 +16,7 @@ export default function About() {
         </span>
         <div>
           <Globe2 size={30} />
-          <span>FROM DUBAI.<br />TO THE WORLD.</span>
+          {/* <span>FROM DUBAI.<br />TO THE WORLD.</span> */}
         </div>
       </div>
 

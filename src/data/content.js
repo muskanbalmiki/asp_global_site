@@ -1,78 +1,3 @@
-// import { FlaskConical, Wheat, Factory, Layers } from 'lucide-react';
-
-// export const photo = (id, w = 1200) =>
-//   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
-
-// export const sectors = [
-//   {
-//     name: 'Chemicals & Pharma',
-//     label: 'Materials that move industries.',
-//     icon: FlaskConical,
-//     img: 'photo-1532187863486-abf9dbad1b69',
-//     text: 'Raw materials for healthcare, agriculture and industrial manufacturing.',
-//     products: ['Active pharmaceutical ingredients', 'Intermediates & excipients', 'Agrochemicals', 'Industrial & specialty chemicals'],
-//   },
-//   {
-//     name: 'Food & Allied Products',
-//     label: 'Essential goods. Global possibilities.',
-//     icon: Wheat,
-//     img: 'photo-1500382017468-9049fed747ef',
-//     text: 'A diverse portfolio of food and agricultural commodities for international markets.',
-//     products: ['Frozen seafood, meat & vegetables', 'Palm, sunflower & mustard oils', 'Grains, pulses & oilseeds', 'Spices, dried fruits & nuts'],
-//   },
-//   {
-//     name: 'Steel & Iron',
-//     label: 'The foundation of progress.',
-//     icon: Factory,
-//     img: 'photo-1504917595217-d4dc5ebe6122',
-//     text: 'Steel and iron sourcing for construction, infrastructure and industrial applications.',
-//     products: ['Construction materials', 'Industrial steel & iron', 'Manufacturing requirements', 'Project-based sourcing'],
-//   },
-//   {
-//     name: 'Textiles',
-//     label: 'Woven for a world of opportunity.',
-//     icon: Layers,
-//     img: 'photo-1528459801416-a9e53bbf4e17',
-//     text: 'Apparel and home furnishing fabrics to support manufacturers and distributors.',
-//     products: ['Cotton fabrics', 'Synthetic & blended fabrics', 'Upholstery & curtains', 'Bedding & home textiles'],
-//   },
-// ];
-
-// export const heroSlides = ['photo-1512453979798-5ea266f8880c', ...sectors.map((s) => s.img)];
-// export const heroCaptions = ['Dubai, UAE', ...sectors.map((s) => s.name)];
-
-// export const strip = [
-//   'International sourcing', 'Third-port trade', 'Re-export solutions', 'Based in Dubai, UAE',
-//   'Chemicals & Pharma', 'Food & Allied Products', 'Steel & Iron', 'Textiles',
-// ];
-
-// export const navLinks = [
-//   ['About us', 'about'],
-//   ['Our verticals', 'verticals'],
-//   ['Our approach', 'approach'],
-//   ['Contact', 'contact'],
-// ];
-
-// export const principles = [
-//   ['01', 'Multi-sector perspective', 'A diversified portfolio that brings your sourcing conversations together.'],
-//   ['02', 'Clear communication', 'A direct dialogue around your specifications, quantities and destination.'],
-//   ['03', 'Partnership mindset', 'Relationships shaped around your business and its evolving requirements.'],
-// ];
-
-// export const steps = [
-//   ['Share your requirement', 'Tell us the product, specification, quantity and destination.'],
-//   ['Explore the possibilities', 'Discuss sourcing options and commercial requirements with our team.'],
-//   ['Move forward together', 'Align on the agreed product, terms and next steps.'],
-// ];
-
-// export const company = {
-//   email: 'info@aspglobalfz.com',
-//   phone: '+971 55 5368440',
-//   phoneLink: 'tel:+971555368440',
-//   whatsapp: 'https://wa.me/971555368440',
-//   addressLine1: 'Meydan Grandstand, 6th Floor, Meydan,',
-//   addressLine2: 'Nad Al Sheba First, Dubai, U.A.E.',
-// };
 
 import { FlaskConical, Wheat, Factory, Layers } from 'lucide-react';
 
@@ -234,17 +159,19 @@ export const whyUs = [
 
 export const company = {
   email: 'info@aspglobalfz.com',
-  phone: '+971 55 5368440',
-  phoneLink: 'tel:+971555368440',
-  whatsapp: 'https://wa.me/971555368440',
-  wechat: '+971555368440',   // <-- put your WeChat number/ID here
+  phone: '+971528368424 ',
+  phoneLink: 'tel:+971528368424',
+  whatsapp: 'https://wa.me/+971528368424',
+  telegram: 'https://t.me/+971528368424',   // put your real Telegram username or link
+  // wechat: '+971528368424',   // <-- put your WeChat number/ID here
   addressLine1: 'Meydan Grandstand, 6th Floor, Meydan,',
   addressLine2: 'Nad Al Sheba First, Dubai, U.A.E.',
+   formKey: '20f2a772-b485-4505-a247-485c9ccd08b8',
 };
 export const whatsappTeam = [
   {
-    name: 'Mr. Ali',
-    number: '971555368440',      // country code + number, no + or spaces
+    name: 'ASP Global ',  // name of the person to show in the chat card
+    number: '971528368424',      // country code + number, no + or spaces
     avatar: '/ali.jpg',          // optional: put the photo in /public. If missing, initials show
     message: 'Hello ASP Global, I would like to enquire about your products.',
   },
@@ -254,22 +181,25 @@ export const whatsappTeam = [
 export const chatBot = {
   title: 'ASP Global Assistant',
   subtitle: 'Please answer a few questions.',
-  greeting: 'Welcome to ASP Global. I will collect a few details about your request.',
+  greeting: 'Welcome to ASP Global. First, a few details about you, then I will ask about your request.',
   done: 'Thank you! Your enquiry is ready. Choose how you would like to send it to our team.',
   steps: [
+    /* ---- 1. basic info first ---- */
+    { key: 'name', label: 'Name', q: 'May I have your name?', placeholder: 'Full name' },
+    { key: 'email', label: 'Email', q: 'What is your business email?', placeholder: 'you@company.com', type: 'email' },
+    { key: 'phone', label: 'Phone', q: 'Phone / WhatsApp number? (optional)', placeholder: 'Phone number', optional: true },
+
+    /* ---- 2. then the request ---- */
     {
       key: 'product',
       label: 'Product',
-      q: 'Which product do you need? For example: Chemicals & APIs, Frozen foods, Edible oils, Steel & Iron, Textiles or Others.',
+      q: 'Thank you. Which product do you need? For example: Chemicals & APIs, Frozen foods, Edible oils, Steel & Iron, Textiles or Others.',
       placeholder: 'Product',
       options: ['Chemicals & Pharma', 'Food & Allied Products', 'Steel & Iron', 'Textiles', 'Others'],
     },
     { key: 'spec', label: 'Specification', q: 'Any specification or grade? (optional)', placeholder: 'Specification', optional: true },
     { key: 'quantity', label: 'Quantity', q: 'What quantity do you need?', placeholder: 'e.g. 25 MT' },
     { key: 'destination', label: 'Destination', q: 'What is the destination country or port?', placeholder: 'Destination' },
-    { key: 'name', label: 'Name', q: 'May I have your name?', placeholder: 'Full name' },
-    { key: 'email', label: 'Email', q: 'What is your business email?', placeholder: 'you@company.com', type: 'email' },
-    { key: 'phone', label: 'Phone', q: 'Phone / WhatsApp number? (optional)', placeholder: 'Phone number', optional: true },
   ],
 };
 

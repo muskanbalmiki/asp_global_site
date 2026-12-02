@@ -73,3 +73,4 @@
 }
 @media(max-width:560px){.vx-card.on{height:660px}.vx-open ul{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.vx-card,.vx-card img,.vx-open{transition:none}}
+

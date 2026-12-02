@@ -33,8 +33,8 @@ export default function Hero({ onSelectVertical }) {
         <h1>A world of trade.<br />A partnership<br /><em>without limits.</em></h1>
         <p>Connecting essential industries with global opportunity.<br />Your next market starts with the right partner.</p>
         <div className="hero-actions">
-          <a className="button green" href="#verticals">Discover our world <ArrowUpRight size={20} /></a>
-          <a className="hero-secondary" href="#contact">Start a conversation <ArrowRight size={18} /></a>
+          <a className="button green" href="#verticals">Discover our world </a>
+          <a className="hero-secondary" href="#contact">Start a conversation  </a>
         </div>
         <div className="hero-coordinate">25.2048° N / 55.2708° E<br /><span>POSITIONED FOR POSSIBILITY.</span></div>
       </div>

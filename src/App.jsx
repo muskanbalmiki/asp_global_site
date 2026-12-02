@@ -27,9 +27,9 @@ export default function App() {
         <Hero onSelectVertical={setActiveVertical} />
         <TradeStrip />
         <About />
+         <Band />
         <Verticals selected={activeVertical} setSelected={setActiveVertical} />
         <Approach />
-        <Band />
         <Process />
         <Contact />
       </main>

@@ -93,3 +93,27 @@ footer img{background:none;padding:0;width:auto;height:50px}
  footer img{height:44px}
  .sector-name h3{font-size:20px;max-width:none}
 }
+
+/* ===== Eyebrow labels: all sections ===== */
+.eyebrow {
+  font-size: 14px !important;      /* try 13-16px */
+  letter-spacing: 2.5px;
+  margin-bottom: 32px;
+  gap: 14px;
+}
+
+.eyebrow span {
+  height: 8px;
+  width: 8px;
+}
+
+/* keep the small label inside the product panel as it was */
+.product-panel .eyebrow {
+  font-size: 8px !important;
+  margin-bottom: 14px;
+}
+/* phones only */
+@media (max-width: 560px) {
+  .eyebrow { font-size: 12px !important; margin-bottom: 22px; }
+  .product-panel .eyebrow { font-size: 8px !important; margin-bottom: 14px; }
+}

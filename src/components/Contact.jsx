@@ -37,7 +37,7 @@ export default function Contact() {
         </div>
 
         <a className="text-link" href={company.whatsapp} target="_blank" rel="noreferrer">
-          Chat on WhatsApp <ArrowUpRight size={18} />
+          Chat on WhatsApp
         </a>
       </div>
 

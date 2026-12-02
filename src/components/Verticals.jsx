@@ -72,11 +72,11 @@ export default function Verticals({ selected, setSelected }) {
         })}
       </div>
 
-      {/* NEW: 3-image carousel for the open vertical */}
-      <VerticalCarousel sector={sectors[selected]} />
-
-      {/* full details for the open vertical */}
+         {/* full details for the open vertical */}
       <VerticalDetail sector={sectors[selected]} index={selected} />
+
+      {/* 3-image carousel, now shown after the details */}
+      <VerticalCarousel sector={sectors[selected]} />
     </section>
   );
 }

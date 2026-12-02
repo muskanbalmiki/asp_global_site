@@ -20,3 +20,45 @@
 @media(max-width:400px){
  .topbar-in{font-size:11.5px}
 }
+/* ===== Header sizing (balanced) ===== */
+body header {
+  height: 88px !important;
+  min-height: 0 !important;
+  padding: 0 40px !important;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+
+body header .brand {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+body header .brand img {
+  height: 58px !important;   /* logo: 52-64px */
+  max-height: none !important;
+  width: auto;
+}
+
+body header nav a {
+  font-size: 16px;
+  padding: 10px 14px !important;
+}
+
+body header .nav-cta {
+  height: 48px !important;   /* button: 44-52px */
+  padding: 0 26px !important;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* tablet and phone */
+@media (max-width: 900px) {
+  body header { height: 72px !important; padding: 0 20px !important; }
+  body header .brand img { height: 46px !important; }
+  body header .nav-cta { height: 42px !important; padding: 0 18px !important; font-size: 14px; }
+}

@@ -7,7 +7,8 @@
 .fc-btn:focus-visible .fc-main{box-shadow:0 0 0 3px #fff,0 0 0 5px #0b8a47}
 
 /* blue circle behind */
-.fc-blue{position:absolute;left:-7px;bottom:-7px;width:38px;height:38px;border-radius:50%;background:#0b4ea2;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+/* .fc-blue{position:absolute;left:-7px;bottom:-7px;width:38px;height:38px;border-radius:50%;background:#0b4ea2;transition:transform .45s cubic-bezier(.2,.8,.2,1)} */
+.fc-blue { display: none !important; }
 .fc-btn:hover .fc-blue{transform:translate(-4px,4px) scale(1.1)}
 
 /* green main circle */
@@ -126,3 +127,19 @@
 @media(prefers-reduced-motion:reduce){
  .fc *,.fc *:after{animation:none!important;transition:none!important}
 }
+
+/* ===== Call Request popup ===== */
+
+/* the call popup is hidden while the email popup is open */
+.fc.form-open .fm-call{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(16px) scale(.94);transition-delay:0s,0s,.4s}
+
+/* show the call popup, hide the menu behind it */
+.fc.call-open .fm-call{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s}
+.fc.call-open .fc-menu{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px) scale(.94);transition-delay:0s,0s,.4s}
+
+/* header text is longer here, so keep it neat */
+.fm-call .fm-head{font-size:16px;line-height:1.35;padding:14px 22px}
+
+/* sending / error states */
+.fm-send:disabled{opacity:.65;cursor:wait;transform:none;box-shadow:none}
+.fm-note.fm-err{color:#c0183f}
