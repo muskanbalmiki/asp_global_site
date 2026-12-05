@@ -21,15 +21,17 @@
  .topbar-in{font-size:11.5px}
 }
 /* ===== Header: bigger logo, centred with the menu ===== */
+
+/* never let the page scroll sideways */
+html, body { max-width: 100%; overflow-x: hidden; }
+
+/* --- all screens --- */
 body header {
-  height: 96px !important;
-  min-height: 0 !important;
-  padding: 0 40px !important;
   box-sizing: border-box;
   display: flex;
   align-items: center;
+  min-height: 0 !important;
 }
-
 body header .brand {
   display: flex;
   align-items: center;
@@ -37,41 +39,59 @@ body header .brand {
   padding: 0;
   line-height: 0;
 }
-
 body header .brand img {
-  height: 72px !important;          /* was 58px: try 68-80px */
-  width: auto !important;           /* overrides the old fixed 110px width */
+  width: auto !important;
   max-height: none !important;
   display: block;
-  transform: translateY(-6px);      /* lifts the letters level with the menu text */
 }
 
-body header nav {
-  display: flex;
-  align-items: center;
-  height: 100%;
+/* --- desktop and tablet (561px and up): nav is visible --- */
+@media (min-width: 561px) {
+  body header nav {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+  body header nav a {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+  }
 }
 
-body header nav a {
-  display: inline-flex;
-  align-items: center;
-  font-size: 16px;
-  line-height: 1;
-  padding: 10px 14px !important;
+/* --- desktop (801px and up): full size, with the button --- */
+@media (min-width: 801px) {
+  body header { height: 96px !important; padding: 0 40px !important; }
+  body header .brand img { height: 72px !important; transform: translateY(-6px); }
+  body header nav a { font-size: 16px; padding: 10px 14px !important; }
+  body header .nav-cta {
+    height: 48px !important;
+    padding: 0 26px !important;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
 }
 
-body header .nav-cta {
-  height: 48px !important;
-  padding: 0 26px !important;
-  font-size: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+/* --- tablet (561-800px): no button, smaller header --- */
+@media (min-width: 561px) and (max-width: 800px) {
+  body header { height: 80px !important; padding: 0 20px !important; }
+  body header .brand img { height: 56px !important; transform: translateY(-4px); }
+  body header nav a { font-size: 13px; padding: 8px 10px !important; }
 }
 
-/* tablet and phone */
-@media (max-width: 900px) {
-  body header { height: 76px !important; padding: 0 20px !important; }
-  body header .brand img { height: 54px !important; transform: translateY(-4px); }
-  body header .nav-cta { height: 42px !important; padding: 0 18px !important; font-size: 14px; }
+/* --- phone (560px and below): logo + hamburger, menu opens as a dropdown --- */
+@media (max-width: 560px) {
+  body header { height: 76px !important; padding: 0 16px !important; }
+  body header .brand img { height: 50px !important; transform: none; }
+  body header .nav-cta { display: none !important; }
+
+  body header nav { display: none; }
+  body header nav.open {
+    display: grid;
+    gap: 6px;
+    height: auto;
+  }
+  body header nav a { font-size: 16px; padding: 10px 0 !important; }
 }
