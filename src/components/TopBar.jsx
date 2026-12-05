@@ -25,7 +25,7 @@ export default function TopBar() {
 
         <a className="tb-item" href={company.whatsapp} target="_blank" rel="noreferrer">
           <WaIcon />
-          <span>WhatsApp: {company.phone}</span>
+          <span>WhatsApp: {company.whatsappNumber}</span>
         </a>
 
         <a className="tb-item" href={`mailto:${company.email}`}>

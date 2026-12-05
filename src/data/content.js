@@ -159,15 +159,27 @@ export const whyUs = [
 
 export const company = {
   email: 'info@aspglobalfz.com',
-  phone: '+971528368424 ',
-  phoneLink: 'tel:+971528368424',
-  whatsapp: 'https://wa.me/+971528368424',
-  telegram: 'https://t.me/+971528368424',   // put your real Telegram username or link
-  // wechat: '+971528368424',   // <-- put your WeChat number/ID here
+
+  // phone: '+971 528368424',
+  // phoneLink: 'tel:+971528368424',
+
+  phone2: '00971 555368440',
+  phone2Link: 'tel:+971555368440',
+
+  whatsappNumber: '+971 528368424',
+  whatsappUser: '@aspglobalfz',
+  whatsapp: 'https://wa.me/971528368424',     // digits only, no + or spaces
+
+  telegramNumber: '+971 528368424',
+  telegramUser: '@aspglobalfz',
+  telegram: 'https://t.me/aspglobalfz',       // opens the username directly
+
   addressLine1: 'Meydan Grandstand, 6th Floor, Meydan,',
   addressLine2: 'Nad Al Sheba First, Dubai, U.A.E.',
-   formKey: '20f2a772-b485-4505-a247-485c9ccd08b8',
+
+  formKey: '20f2a772-b485-4505-a247-485c9ccd08b8',
 };
+
 export const whatsappTeam = [
   {
     name: 'ASP Global ',  // name of the person to show in the chat card
@@ -178,8 +190,9 @@ export const whatsappTeam = [
   // { name: 'Mr. Second', number: '971500000000', avatar: '', message: 'Hello ASP Global...' },
 ];
 
+
 export const chatBot = {
-  title: 'ASP Global Assistant',
+  title: 'ASP Global',
   subtitle: 'Please answer a few questions.',
   greeting: 'Welcome to ASP Global. First, a few details about you, then I will ask about your request.',
   done: 'Thank you! Your enquiry is ready. Choose how you would like to send it to our team.',
@@ -191,12 +204,13 @@ export const chatBot = {
 
     /* ---- 2. then the request ---- */
     {
-      key: 'product',
-      label: 'Product',
-      q: 'Thank you. Which product do you need? For example: Chemicals & APIs, Frozen foods, Edible oils, Steel & Iron, Textiles or Others.',
-      placeholder: 'Product',
+      key: 'segment',
+      label: 'Business segment',
+      q: 'Thank you. Which business segment are you interested in?',
+      placeholder: 'Business segment',
       options: ['Chemicals & Pharma', 'Food & Allied Products', 'Steel & Iron', 'Textiles', 'Others'],
     },
+    { key: 'product', label: 'Product', q: 'Which product are you interested in?', placeholder: 'Product name' },
     { key: 'spec', label: 'Specification', q: 'Any specification or grade? (optional)', placeholder: 'Specification', optional: true },
     { key: 'quantity', label: 'Quantity', q: 'What quantity do you need?', placeholder: 'e.g. 25 MT' },
     { key: 'destination', label: 'Destination', q: 'What is the destination country or port?', placeholder: 'Destination' },

@@ -112,7 +112,8 @@ export default function ChatBot() {
   // summary text for email / WhatsApp
   const summary = steps.map((s) => `${s.label}: ${answers[s.key] || '-'}`).join('\n');
   const mailLink =
-    `mailto:${company.email}?subject=${encodeURIComponent('Chat enquiry — ' + (answers.product || 'Product'))}` +
+    // `mailto:${company.email}?subject=${encodeURIComponent('Chat enquiry — ' + (answers.product || 'Product'))}` +
+    `mailto:${company.email}?subject=${encodeURIComponent('Chat enquiry — ' + (answers.segment || 'Segment'))}` +
     `&body=${encodeURIComponent('Hello ASP Global team,\n\n' + summary)}`;
   const waLink = `${company.whatsapp}?text=${encodeURIComponent('Hello ASP Global team,\n\n' + summary)}`;
 

@@ -1,6 +1,5 @@
-import React from 'react';
-import { useState } from 'react';
-import { ArrowUpRight, Mail, Phone, MapPin } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowUpRight, Mail, Phone, MapPin, MessageCircle, Send } from 'lucide-react';
 import { sectors, company } from '../data/content';
 
 export default function Contact() {
@@ -29,16 +28,23 @@ export default function Contact() {
 
         <div className="contact-details">
           <a href={`mailto:${company.email}`}><Mail />{company.email}</a>
-          <a href={company.phoneLink}><Phone />{company.phone}</a>
+
+          {/* <a href={company.phoneLink}><Phone />Phone: {company.phone}</a> */}
+          <a href={company.phone2Link}><Phone />Phone: {company.phone2}</a>
+
+          <a href={company.whatsapp} target="_blank" rel="noopener noreferrer">
+            <MessageCircle />WhatsApp: {company.whatsappNumber}
+          </a>
+
+          <a href={company.telegram} target="_blank" rel="noopener noreferrer">
+            <Send />Telegram: {company.telegramNumber}
+          </a>
+
           <div>
             <MapPin />
             <span>{company.addressLine1}<br />{company.addressLine2}</span>
           </div>
         </div>
-
-        <a className="text-link" href={company.whatsapp} target="_blank" rel="noreferrer">
-          Chat on WhatsApp
-        </a>
       </div>
 
       <form onSubmit={submit}>
